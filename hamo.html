@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محمد وائل - شحن الألعاب</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0a2e 0%, #1a1a4e 50%, #0d0d3d 100%);
+            color: white;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* زرار واتساب جانبي */
+        .whatsapp-sidebar {
+            position: fixed;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .whatsapp-btn {
+            background: #25D366;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.5);
+            animation: whatsappPulse 2s infinite;
+            transition: all 0.3s;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 35px rgba(37, 211, 102, 0.8);
+        }
+
+        .whatsapp-icon {
+            width: 35px;
+            height: 35px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .owner-name {
+            background: rgba(0,0,0,0.8);
+            padding: 10px 15px;
+            border-radius: 10px;
+            font-size: 14px;
+            text-align: center;
+            border: 1px solid #25D366;
+            color: #25D366;
+            white-space: nowrap;
+        }
+
+        @keyframes whatsappPulse {
+            0%, 100% { box-shadow: 0 8px 25px rgba(37, 211, 102, 0.5); }
+            50% { box-shadow: 0 8px 40px rgba(37, 211, 102, 0.9); }
+        }
+
+        /* زرار واتساب متحرك تاني تحت */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            color: white;
+            text-decoration: none;
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.6);
+            animation: bounce 1.5s infinite;
+            z-index: 9999;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* الشريط العلوي */
+        .navbar {
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid #ff6b00;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #ff6b00;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-img {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(45deg, #ff6b00, #ff8c33);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            animation: rotateLogo 4s linear infinite;
+        }
+
+        @keyframes rotateLogo {
+            0% { transform: rotate(0deg); }
+            25% { transform: rotate(10deg); }
+            75% { transform: rotate(-10deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #ff6b00;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: #ff6b00;
+        }
+
+        .cart-icon {
+            font-size: 24px;
+            color: #ff6b00;
+            cursor: pointer;
+            position: relative;
+            transition: transform 0.3s;
+        }
+
+        .cart-icon:hover {
+            transform: scale(1.2);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: red;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            animation: cartBounce 0.5s;
+        }
+
+        @keyframes cartBounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+
+        /* القسم الرئيسي */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7));
+            background-size: cover;
+            background-position: center;
+            padding: 100px 5%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><defs><linearGradient id="g" x1="0%25" y1="0%25" x2="100%25" y2="100%25"><stop offset="0%25" stop-color="%23ff6b00" stop-opacity="0.1"/><stop offset="100%25" stop-color="%23ff6b00" stop-opacity="0.02"/></linearGradient></defs><rect fill="url(%23g)" width="1200" height="600"/><circle fill="%23ff6b00" opacity="0.08" cx="200" cy="300" r="200"><animate attributeName="r" values="200;220;200" dur="4s" repeatCount="indefinite"/></circle><circle fill="%23ff6b00" opacity="0.05" cx="900" cy="200" r="250"><animate attributeName="r" values="250;270;250" dur="5s" repeatCount="indefinite"/></circle></svg>');
+            background-size: cover;
+            animation: bgMove 10s infinite;
+        }
+
+        @keyframes bgMove {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            margin-bottom: 20px;
+            color: #ff6b00;
+            animation: slideDown 1s ease;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .hero p {
+            font-size: 22px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            animation: fadeIn 1.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .search-bar {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+            gap: 10px;
+            animation: slideUp 1s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .search-bar input {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.3s;
+        }
+
+        .search-bar input:focus {
+            outline: none;
+            border-color: #ff6b00;
+            box-shadow: 0 0 20px rgba(255,107,0,0.3);
+        }
+
+        .search-bar button {
+            padding: 15px 30px;
+            background: #ff6b00;
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .search-bar button:hover {
+            background: #ff8c33;
+            transform: scale(1.05);
+        }
+
+        /* قسم الألعاب */
+        .section {
+            padding: 60px 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 40px;
+            margin-bottom: 50px;
+            color: #ff6b00;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: #ff6b00;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .game-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 30px 25px;
+            text-align: center;
+            transition: all 0.4s;
+            border: 1px solid rgba(255,255,255,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,107,0,0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.6s;
+        }
+
+        .game-card:hover::before {
+            left: 100%;
+        }
+
+        .game-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px rgba(255,107,0,0.3);
+            border-color: #ff6b00;
+        }
+
+        .game-img {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            position: relative;
+            animation: gameFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes gameFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .game-card:nth-child(1) .game-img { background: linear-gradient(45deg, #ff6b00, #ff8c33); animation-delay: 0s; }
+        .game-card:nth-child(2) .game-img { background: linear-gradient(45deg, #4CAF50, #8BC34A); animation-delay: 0.5s; }
+        .game-card:nth-child(3) .game-img { background: linear-gradient(45deg, #2196F3, #03A9F4); animation-delay: 1s; }
+        .game-card:nth-child(4) .game-img { background: linear-gradient(45deg, #9C27B0, #E91E63); animation-delay: 1.5s; }
+        .game-card:nth-child(5) .game-img { background: linear-gradient(45deg, #F44336, #FF5722); animation-delay: 2s; }
+        .game-card:nth-child(6) .game-img { background: linear-gradient(45deg, #FF9800, #FFC107); animation-delay: 2.5s; }
+
+        .game-card h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        .game-card .price {
+            font-size: 32px;
+            color: #ff6b00;
+            font-weight: bold;
+            margin: 15px 0;
+            animation: priceGlow 2s infinite;
+        }
+
+        @keyframes priceGlow {
+            0%, 100% { text-shadow: 0 0 10px rgba(255,107,0,0.5); }
+            50% { text-shadow: 0 0 25px rgba(255,107,0,1); }
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 35px;
+            background: linear-gradient(45deg, #ff6b00, #ff8c33);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(255,107,0,0.5);
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        /* قسم الشحن السريع */
+        .quick-charge {
+            background: rgba(255,107,0,0.1);
+            border-radius: 20px;
+            padding: 50px 40px;
+            text-align: center;
+            border: 2px solid #ff6b00;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quick-charge::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #ff6b00, transparent);
+            animation: scanLine 2s infinite;
+        }
+
+        @keyframes scanLine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .quick-charge input, .quick-charge select {
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.1);
+            color: white;
+            margin: 10px;
+            min-width: 200px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .quick-charge input:focus, .quick-charge select:focus {
+            outline: none;
+            border-color: #ff6b00;
+            box-shadow: 0 0 20px rgba(255,107,0,0.3);
+        }
+
+        /* قسم الميزات */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .feature-card {
+            background: rgba(255,255,255,0.05);
+            padding: 35px 30px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.4s;
+            position: relative;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: #ff6b00;
+            box-shadow: 0 15px 35px rgba(255,107,0,0.2);
+        }
+
+        .feature-icon {
+            font-size: 50px;
+            margin-bottom: 20px;
+            animation: iconSpin 3s linear infinite;
+            display: inline-block;
+        }
+
+        @keyframes iconSpin {
+            0% { transform: rotateY(0deg); }
+            100% { transform: rotateY(360deg); }
+        }
+
+        .feature-card:nth-child(2) .feature-icon { animation-delay: 0.75s; }
+        .feature-card:nth-child(3) .feature-icon { animation-delay: 1.5s; }
+        .feature-card:nth-child(4) .feature-icon { animation-delay: 2.25s; }
+
+        /* إحصائيات */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 30px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .stat-number {
+            font-size: 48px;
+            color: #ff6b00;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        /* التذييل */
+        footer {
+            background: rgba(0,0,0,0.7);
+            padding: 50px 5%;
+            border-top: 2px solid #ff6b00;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+
+        .footer-section h3 {
+            color: #ff6b00;
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .social-link {
+            width: 45px;
+            height: 45px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .social-link:hover {
+            background: #ff6b00;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255,107,0,0.4);
+        }
+
+        /* إشعار */
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #4CAF50;
+            color: rgb(255, 255, 255);
+            padding: 15px 25px;
+            border-radius: 10px;
+            z-index: 10000;
+            animation: toastIn 0.5s, toastOut 0.5s 2.5s forwards;
+            display: none;
+        }
+
+        @keyframes toastIn {
+            from { transform: translateX(100px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes toastOut {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(100px); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- إشعار منبثق -->
+    <div class="toast" id="toast"></div>
+
+    <!-- زرار واتساب جانبي علوي -->
+    <div class="whatsapp-sidebar">
+        <div class="owner-name">
+            👤   محمد وائل عبدالحق
+        </div>
+        <a href="https://wa.me/201020943424" target="_blank" class="whatsapp-btn">
+            <span class="whatsapp-icon">💬</span>
+            واتساب للتواصل
+        </a>
+    </div>
+
+    <!-- زرار واتساب عائم سفلي -->
+    <a href="https://wa.me/201020943424" target="_blank" class="whatsapp-float">
+        💬
+    </a>
+
+    <!-- الشريط العلوي -->
+    <nav class="navbar">
+        <a href="#" class="logo">
+            <div class="logo-img">⚡</div>
+            Game<span style="color:#ff6b00;">Charge</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#home">الرئيسية</a></li>
+            <li><a href="#games">الألعاب</a></li>
+            <li><a href="#offers">العروض</a></li>
+            <li><a href="#contact">اتصل بنا</a></li>
+        </ul>
+        <div class="cart-icon" onclick="showCart()">
+            🛒
+            <span class="cart-count">0</span>
+        </div>
+    </nav>
+
+    <!-- القسم الرئيسي -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>🎮 اشحن ألعابك المفضلة بسهولة</h1>
+            <p>أسرع وأرخص موقع لشحن جميع الألعاب - توصيل فوري 24 ساعة</p>
+            <div class="search-bar">
+                <input type="text" placeholder="🔍 ابحث عن لعبتك...">
+                <button>بحث</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- إحصائيات -->
+    <section class="section">
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number" id="ordersCount">0</div>
+                <p>طلب مكتمل</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="clientsCount">0</div>
+                <p>عميل سعيد</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">24/7</div>
+                <p>دعم فني</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">100%</div>
+                <p>رضا العملاء</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الألعاب -->
+    <section class="section" id="games">
+        <h2 class="section-title">🎯 أشهر الألعاب</h2>
+        <div class="games-grid">
+            <div class="game-card">
+                <div class="game-img">🎯</div>
+                <h3>Free Fire</h3>
+                <p>شحن جواهر فري فاير</p>
+                <div class="price">1000 جوهرة</div>
+                <button class="btn" onclick="addToCart('Free Fire', '1000 جوهرة')">⚡ اشحن الآن</button>
+            </div>
+
+            <div class="game-card">
+                <div class="game-img">🔫</div>
+                <h3>PUBG Mobile</h3>
+                <p>شحن UC ببجي موبايل</p>
+                <div class="price">600 UC</div>
+                <button class="btn" onclick="addToCart('PUBG', '600 UC')">⚡ اشحن الآن</button>
+            </div>
+
+            <div class="game-card">
+                <div class="game-img">⚔️</div>
+                <h3>Free Fire Max</h3>
+                <p>شحن جواهر + هدايا</p>
+                <div class="price">2000 جوهرة</div>
+                <button class="btn" onclick="addToCart('Free Fire Max', '2000 جوهرة')">⚡ اشحن الآن</button>
+            </div>
+
+            <div class="game-card">
+                <div class="game-img">⚽</div>
+                <h3>FIFA Mobile</h3>
+                <p>شحن نقاط FIFA</p>
+                <div class="price">500 نقطة</div>
+                <button class="btn" onclick="addToCart('FIFA', '500 نقطة')">⚡ اشحن الآن</button>
+            </div>
+
+            <div class="game-card">
+                <div class="game-img">👑</div>
+                <h3>Call of Duty</h3>
+                <p>شحن CP كود موبايل</p>
+                <div class="price">800 CP</div>
+                <button class="btn" onclick="addToCart('COD', '800 CP')">⚡ اشحن الآن</button>
+            </div>
+
+            <div class="game-card">
+                <div class="game-img">🌟</div>
+                <h3>Genshin Impact</h3>
+                <p>شحن كريستالات</p>
+                <div class="price">300 كريستالة</div>
+                <button class="btn" onclick="addToCart('Genshin', '300 كريستالة')">⚡ اشحن الآن</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الشحن السريع -->
+    <section class="section" id="offers">
+        <div class="quick-charge">
+            <h2 class="section-title">⚡ شحن سريع</h2>
+            <div>
+                <input type="text" placeholder="🎮 أدخل ID اللاعب">
+                <select>
+                    <option>🎯 اختر اللعبة</option>
+                    <option>Free Fire</option>
+                    <option>PUBG Mobile</option>
+                    <option>Call of Duty Mobile</option>
+                    <option>FIFA Mobile</option>
+                    <option>Genshin Impact</option>
+                </select>
+                <select>
+                    <option>💰 اختر القيمة</option>
+                    <option>1000 جوهرة - 50 جنيه</option>
+                    <option>2000 جوهرة - 95 جنيه</option>
+                    <option>5000 جوهرة - 220 جنيه</option>
+                    <option>600 يوسي - 500 جنية </option>
+                    <option>800 سيبي - 200 جنية</option>
+                    <option>60 يوسي - 50 جنية </option>
+                    <option>325 يوسي - 245 جنية </option>
+
+                </select>
+                <button class="btn" onclick="quickCharge()">💳 ادفع الآن</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الميزات -->
+    <section class="section">
+        <h2 class="section-title">✨ لماذا تختارنا؟</h2>
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">🚀</div>
+                <h3>سرعة التوصيل</h3>
+                <p>شحن فوري خلال ثوانٍ معدودة</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3>أفضل الأسعار</h3>
+                <p>خصومات حصرية تصل إلى 50%</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>آمن 100%</h3>
+                <p>دفع آمن ومضمون بالكامل</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📞</div>
+                <h3>دعم 24/7</h3>
+                <p>خدمة عملاء على مدار الساعة</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- التذييل -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>👤  محمد وائل عبدالحق </h3>
+                <p>متخصص في شحن جميع الألعاب</p>
+                <p>خبرة أكثر من 5 سنوات</p>
+            </div>
+            <div class="footer-section">
+                <h3>📞 تواصل معنا</h3>
+                <p>📱 واتساب: 01020943424</p>
+                <p>📧 البريد: mw374575@gmail.com</p>
+            </div>
+            <div class="footer-section">
+                <h3>تابعنا على</h3>
+                <div class="social-links">
+                    <a href="#" class="social-link">📱</a>
+                    <a href="#" class="social-link">💬</a>
+                    <a href="#" class="social-link">📷</a>
+                    <a href="#" class="social-link">🐦</a>
+                </div>
+            </div>
+        </div>
+        <p style="text-align: center; margin-top: 30px; opacity: 0.7;">© 2026   محمد وائل عبدالحق - جميع الحقوق محفوظة</p>
+    </footer>
+
+    <script>
+        // عداد السلة
+        let cartCount = 0;
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.style.display = 'block';
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3000);
+        }
+
+        function addToCart(game, item) {
+            cartCount++;
+            document.querySelector('.cart-count').textContent = cartCount;
+            
+            // تأثير حركي للعداد
+            const cartIcon = document.querySelector('.cart-count');
+            cartIcon.style.animation = 'none';
+            cartIcon.offsetHeight;
+            cartIcon.style.animation = 'cartBounce 0.5s';
+            
+            showToast(`✅ تمت إضافة ${item} للعبة ${game} إلى السلة`);
+            
+            // تأثير بصري على الزر
+            const btn = event.target;
+            btn.style.transform = 'scale(0.9)';
+            btn.style.background = '#4CAF50';
+            setTimeout(() => {
+                btn.style.transform = 'scale(1)';
+                btn.style.background = 'linear-gradient(45deg, #ff6b00, #ff8c33)';
+            }, 300);
+        }
+
+        function showCart() {
+            if (cartCount === 0) {
+                showToast('🛒 السلة فارغة - تواصل معانا على الواتساب للشحن');
+                window.open('https://wa.me/01020943424', '_blank');
+            } else {
+                showToast(`🛒 لديك ${cartCount} منتجات في السلة`);
+            }
+        }
+
+        function quickCharge() {
+            const inputs = document.querySelectorAll('.quick-charge input, .quick-charge select');
+            const playerID = inputs[0].value;
+            const game = inputs[1].value;
+            const value = inputs[2].value;
+            
+            if (!playerID) {
+                showToast('⚠️ الرجاء إدخال ID اللاعب');
+                return;
+            }
+            
+            showToast('✅ جاري تحويلك للواتساب للشحن...');
+            setTimeout(() => {
+                window.open(`https://wa.me/01020943424?text=السلام عليكم محمد، عايز اشحن لعبة ${game} بقيمة ${value}، ID اللاعب: ${playerID}`, '_blank');
+            }, 1000);
+        }
+
+        // عدادات متحركة
+        function animateCounter(elementId, target, duration) {
+            const element = document.getElementById(elementId);
+            let start = 0;
+            const increment = target / (duration / 50);
+            
+            const timer = setInterval(() => {
+                start += increment;
+                if (start >= target) {
+                    element.textContent = target.toLocaleString() + '+';
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(start).toLocaleString() + '+';
+                }
+            }, 50);
+        }
+
+        // تأثيرات التمرير
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // تحميل الصفحة
+        window.addEventListener('load', function() {
+            // بدء العدادات
+            setTimeout(() => {
+                animateCounter('ordersCount', 15420, 2000);
+                animateCounter('clientsCount', 8750, 2000);
+            }, 500);
+            
+            console.log('🎮 مرحباً بك في موقع محمد وائل عبدالحق لشحن الألعاب');
+        });
+
+        // تأثير الظهور عند التمرير
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.game-card, .feature-card, .stat-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+            
+            // تأخير بسيط للظهور
+            setTimeout(() => {
+                el.style.opacity = '1';
+                el.style.transform = 'translateY(0)';
+            }, 300);
+        });
+    </script>
+</body>
+</html>
